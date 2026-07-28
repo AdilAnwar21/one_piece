@@ -31,7 +31,7 @@ export default function Navbar() {
   const navOpacity = useTransform(scrollY, [100, SCROLL_DISTANCE], [0, 1])
 
   return (
-    <header className="fixed top-8 left-0 w-full z-[100] flex justify-center px-4 md:px-0 pointer-events-none">
+    <header className="fixed top-[27px] left-0 w-full z-[100] flex justify-center px-4 md:px-0 pointer-events-none">
       
       {/* ── The Unified Glass Pill Container ── */}
       <motion.div 
