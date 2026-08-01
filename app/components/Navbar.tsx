@@ -24,7 +24,7 @@ export default function Navbar() {
   const logoY = useTransform(scrollY, [0, SCROLL_DISTANCE], [350, 0])
   const logoScale = useTransform(scrollY, [0, SCROLL_DISTANCE], [1, 0.25])
   const logoLeft = useTransform(scrollY, [0, SCROLL_DISTANCE], ['50%', '0%'])
-  const logoX = useTransform(scrollY, [0, SCROLL_DISTANCE], ['-160px', '32px'])
+  const logoX = useTransform(scrollY, [0, SCROLL_DISTANCE], ['-160px', '48px'])
   
   // ── Navbar Fade In ───────────────────────────────────────────────────────
   // Fade in the pill background and links *after* the logo starts moving (100 -> 150px)
@@ -37,7 +37,7 @@ export default function Navbar() {
       <motion.div 
         style={{ opacity: navOpacity }}
         className="
-          pointer-events-auto w-[90vw] max-w-5xl h-16 px-8 relative
+          pointer-events-auto w-[90vw] max-w-5xl h-16 px-12 relative
           flex items-center justify-between rounded-full z-[100]
           bg-black/30 backdrop-blur-2xl 
           border border-white/10 border-t-white/20 border-b-black/60
@@ -56,7 +56,7 @@ export default function Navbar() {
         </nav>
         
         {/* Right Slot: CTA Button */}
-        <div className="hidden md:flex w-[120px] justify-end">
+        {/* <div className="hidden md:flex w-[120px] justify-end">
           <button className="
             bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 
             border border-red-400/30 text-white font-bold text-[10px] px-6 py-2 rounded-full 
@@ -65,7 +65,7 @@ export default function Navbar() {
           ">
             Embark
           </button>
-        </div>
+        </div> */}
       </motion.div>
 
       {/* ── Floating Centered Logo (Travels Diagonally) ── */}

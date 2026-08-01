@@ -10,12 +10,14 @@ import {
   useTransform,
   useMotionValueEvent,
   MotionValue,
+  useSpring,
 } from 'framer-motion'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const TOTAL_FRAMES = 120
-const SEQUENCE_DIR = '/assets/hero-sequence'
+// const SEQUENCE_DIR = '/assets/hero-sequence'
+const SEQUENCE_DIR = '/assets/hero-sample'
 const CREW_BG      = '/assets/crew_lineup_bg.webp'
 
 const frameSrc = (n: number): string =>
@@ -177,9 +179,15 @@ export default function HeroSequence() {
   // ── Scroll tracking ────────────────────────────────────────────────────────
   const sequenceWrapperRef = useRef<HTMLDivElement>(null)
 
-  const { scrollYProgress: seqProgress } = useScroll({
+  const { scrollYProgress: rawSeqProgress } = useScroll({
     target: sequenceWrapperRef,
     offset: ['start start', 'end end'],
+  })
+  
+  const seqProgress = useSpring(rawSeqProgress, {
+    stiffness: 150,
+    damping: 30,
+    restDelta: 0.001
   })
   
   const { scrollY } = useScroll()
